@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "rarity": "rare",
+  "rarityColor": "#FF8A00",
+  "sourceArchive": "2D_fish_sprites_pack.zip",
+  "sourceVariant": "sprite/48px_studio/{code}_nopalette.png",
+  "frameLayout": {
+    "columns": 8,
+    "rows": 4,
+    "frames": 30,
+    "cellSize": 48,
+    "rotationDegreesPerFrame": 12
+  },
+  "note": "Binary PNG sprite sheets are not yet committed to this repository. Copy the named source sheets from the supplied ZIP into assets/fish/rare/sprites/ using the code filenames.",
+  "fish": [
+    {
+      "code": "clownfish",
+      "name": "Clownfish",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#FF7A1A",
+      "asset": "sprites/clownfish.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "blue_tang",
+      "name": "Blue Tang",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#168BFF",
+      "asset": "sprites/blue_tang.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "lionfish",
+      "name": "Lionfish",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#E04B3F",
+      "asset": "sprites/lionfish.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "koi",
+      "name": "Koi",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#F2A900",
+      "asset": "sprites/koi.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "anglerfish",
+      "name": "Anglerfish",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#8C5CF6",
+      "asset": "sprites/anglerfish.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "pufferfish_inflated",
+      "name": "Inflated Pufferfish",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#FFD43B",
+      "asset": "sprites/pufferfish_inflated.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "fancy_goldfish",
+      "name": "Fancy Goldfish",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#FF8C42",
+      "asset": "sprites/fancy_goldfish.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "betta",
+      "name": "Betta",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#E64980",
+      "asset": "sprites/betta.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "largemouth_bass",
+      "name": "Largemouth Bass",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#2F9E44",
+      "asset": "sprites/largemouth_bass.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "bluefin_tuna",
+      "name": "Bluefin Tuna",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#1971C2",
+      "asset": "sprites/bluefin_tuna.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "rainbow_trout",
+      "name": "Rainbow Trout",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#20C997",
+      "asset": "sprites/rainbow_trout.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "sockeye_salmon",
+      "name": "Sockeye Salmon",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#FA5252",
+      "asset": "sprites/sockeye_salmon.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "swordfish",
+      "name": "Swordfish",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#4DABF7",
+      "asset": "sprites/swordfish.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "hammerhead_shark",
+      "name": "Hammerhead Shark",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#868E96",
+      "asset": "sprites/hammerhead_shark.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "great_white_shark",
+      "name": "Great White Shark",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#495057",
+      "asset": "sprites/great_white_shark.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "manta_ray",
+      "name": "Manta Ray",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#15AABF",
+      "asset": "sprites/manta_ray.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "channel_catfish",
+      "name": "Channel Catfish",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#7950F2",
+      "asset": "sprites/channel_catfish.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "piranha",
+      "name": "Piranha",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#C92A2A",
+      "asset": "sprites/piranha.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "moray_eel",
+      "name": "Moray Eel",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#74B816",
+      "asset": "sprites/moray_eel.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "seahorse",
+      "name": "Seahorse",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#F06595",
+      "asset": "sprites/seahorse.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "ocean_sunfish",
+      "name": "Ocean Sunfish",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#9775FA",
+      "asset": "sprites/ocean_sunfish.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "flounder",
+      "name": "Flounder",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#A9A9A9",
+      "asset": "sprites/flounder.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "mandarinfish",
+      "name": "Mandarinfish",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#FF922B",
+      "asset": "sprites/mandarinfish.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "freshwater_angelfish",
+      "name": "Freshwater Angelfish",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#12B886",
+      "asset": "sprites/freshwater_angelfish.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    },
+    {
+      "code": "silver_arowana",
+      "name": "Silver Arowana",
+      "rarity": "rare",
+      "rarityColor": "#FF8A00",
+      "accentColor": "#ADB5BD",
+      "asset": "sprites/silver_arowana.png",
+      "sellPrice": null,
+      "minWeight": null,
+      "maxWeight": null
+    }
+  ]
+}
