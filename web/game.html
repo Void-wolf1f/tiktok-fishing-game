@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harbor Fishing — 2D World</title>
+<style>
+:root{color-scheme:dark;--ink:#e9f5f4;--muted:#9db5b8;--panel:#10232a;--line:#2b4c55;--gold:#f2c477}
+*{box-sizing:border-box}body{margin:0;background:#071319;color:var(--ink);font:14px/1.45 system-ui,sans-serif}header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#0b1b22;border-bottom:1px solid var(--line)}header b{letter-spacing:2px}a{color:var(--gold);text-decoration:none}.wrap{max-width:1400px;margin:auto;padding:14px;display:grid;gap:12px}.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.worlds{display:flex;gap:6px;flex-wrap:wrap}.worlds button{background:#142a32;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px}.worlds button.active{background:#725b39;border-color:var(--gold)}.scene{position:relative;border:1px solid #31535b;border-radius:14px;overflow:hidden;background:#102b35}.scene canvas{display:block;width:100%;height:auto;aspect-ratio:16/7}.scene-tag{position:absolute;left:14px;top:12px;background:#071319bb;padding:7px 10px;border-radius:8px;font-weight:700}.scene-count{position:absolute;right:14px;top:12px;background:#071319bb;padding:7px 10px;border-radius:8px}.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tile,.board,.players{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}.tile small,.muted{color:var(--muted)}.tile strong{display:block;font-size:20px;margin-top:2px}.boards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.board .name{font-size:16px;font-weight:700;margin:8px 0 2px}.board .metric{color:var(--gold)}.board h3{margin:0;font-size:13px;color:var(--muted);font-weight:600}.players h2{margin:0 0 10px;font-size:16px}.player-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.player{background:#0a1b21;border:1px solid #24414a;border-radius:8px;padding:8px;display:flex;gap:8px;align-items:center;min-width:0}.avatar{width:36px;height:42px;flex:none}.player b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.player small{color:var(--muted)}.foot{color:var(--muted);font-size:12px}.empty{color:var(--muted);padding:16px;text-align:center}@media(max-width:850px){.boards{grid-template-columns:repeat(2,1fr)}.player-grid{grid-template-columns:repeat(2,1fr)}.hud{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.wrap{padding:8px}.boards{grid-template-columns:1fr 1fr}.player-grid{grid-template-columns:1fr}.scene canvas{aspect-ratio:4/3}.tile strong{font-size:17px}}
+</style></head><body>
+<header><b>HARBOR FISHING / 2D WORLD</b><a href="/">← Pusat Kontrol</a></header>
+<main class="wrap">
+<div class="top"><div><b id="worldTitle">Harbor Dock</b><div class="muted">Dunia 2D · Pemancing aktif tampil otomatis</div></div><nav class="worlds"><button class="active" data-world="harbor">Harbor</button><button data-world="coral">Coral Coast</button><button data-world="moon">Moonlit Bay</button><button data-world="deep">Deep Sea</button></nav></div>
+<section class="scene"><canvas id="world" width="1280" height="560"></canvas><div class="scene-tag" id="sceneLabel">HARBOR DOCK</div><div class="scene-count" id="sceneCount">0 / 16 pemancing</div></section>
+<section class="hud"><div class="tile"><small>Pemancing aktif</small><strong id="active">0 / 16</strong></div><div class="tile"><small>Total tarikan</small><strong id="casts">0</strong></div><div class="tile"><small>Total gift</small><strong id="gifts">0</strong></div><div class="tile"><small>Event terakhir</small><strong id="last" style="font-size:13px">Belum ada</strong></div></section>
+<section><div class="top"><b>HALL OF FAME · 4 LEADERBOARD</b><span class="foot">Peringkat dihitung dari data pemain tersimpan</span></div><div class="boards">
+<div class="board"><h3>🏆 LEVEL TERTINGGI</h3><div class="name" id="levelName">Belum ada</div><div class="metric" id="levelMetric">—</div></div>
+<div class="board"><h3>🐋 IKAN TERBESAR</h3><div class="name" id="bigName">Belum ada</div><div class="metric" id="bigMetric">—</div></div>
+<div class="board"><h3>✨ RARITY TERTINGGI</h3><div class="name" id="rareName">Belum ada</div><div class="metric" id="rareMetric">—</div></div>
+<div class="board"><h3>🎁 GIFT TERBANYAK</h3><div class="name" id="giftName">Belum ada</div><div class="metric" id="giftMetric">—</div></div>
+</div></section>
+<section class="players"><h2>Karakter di dermaga</h2><div class="player-grid" id="players"><div class="empty">Menunggu pemain menggunakan /mancing atau /fishing.</div></div></section>
+<p class="foot">Catatan: karakter dan animasi ini adalah visual 2D. Hasil tangkapan tidak dibuat secara acak di halaman ini. Leaderboard ikan dan level akan berubah saat backend menerima event FishCaught dan LevelUpdated dari sistem game.</p>
+</main>
+<script>
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');let state={sessions:[],settings:{max_slots:16},last_event:'Belum ada'},boards={},world='harbor',frame=0;
+const themes={
+harbor:{title:'Harbor Dock',sky:'#75b8d0',sea:'#287f9a',deep:'#14566e',land:'#507c55',wood:'#9a6841',sun:'#ffe3a0'},
+coral:{title:'Coral Coast',sky:'#83d1ce',sea:'#20a5a1',deep:'#08717b',land:'#d2b778',wood:'#a8784b',sun:'#fff0ad'},
+moon:{title:'Moonlit Bay',sky:'#172b52',sea:'#245178',deep:'#102c4a',land:'#344d42',wood:'#6d5d58',sun:'#e4e8ff'},
+deep:{title:'Deep Sea',sky:'#14284d',sea:'#14517b',deep:'#082b52',land:'#283e53',wood:'#6c6b77',sun:'#a8d9ff'}
+};
+function roundRect(x,y,w,h,r,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function drawWorld(){const t=themes[world],w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);let g=ctx.createLinearGradient(0,0,0,h*.55);g.addColorStop(0,t.sky);g.addColorStop(1,world==='moon'?'#34466c':'#c3d8c0');ctx.fillStyle=g;ctx.fillRect(0,0,w,h*.53);
+ctx.fillStyle=t.sun;ctx.beginPath();ctx.arc(world==='moon'?1020:180,world==='moon'?105:115,world==='deep'?34:48,0,Math.PI*2);ctx.fill();
+ctx.fillStyle=t.land;ctx.beginPath();ctx.moveTo(0,300);ctx.quadraticCurveTo(170,175,350,265);ctx.quadraticCurveTo(520,190,690,270);ctx.lineTo(690,360);ctx.lineTo(0,360);ctx.fill();ctx.beginPath();ctx.moveTo(900,290);ctx.quadraticCurveTo(1060,180,1280,270);ctx.lineTo(1280,350);ctx.lineTo(900,350);ctx.fill();
+ctx.fillStyle=t.sea;ctx.fillRect(0,285,w,h-285);ctx.fillStyle=t.deep;ctx.fillRect(0,440,w,120);
+for(let i=0;i<18;i++){let x=(i*97+frame*.45)%w,y=310+(i%5)*38;ctx.strokeStyle='rgba(210,245,245,.24)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+25,y-5,x+50,y);ctx.stroke();}
+ctx.fillStyle=t.wood;ctx.fillRect(0,285,w,25);ctx.fillRect(0,285,1280,10);ctx.fillStyle='#d4aa70';for(let x=0;x<1280;x+=82){ctx.fillRect(x,290,3,17)}
+// huts and palms
+for(const x of [70,1110]){ctx.fillStyle='#6c4837';ctx.fillRect(x,190,90,95);ctx.fillStyle='#d9a85f';ctx.beginPath();ctx.moveTo(x-12,195);ctx.lineTo(x+45,145);ctx.lineTo(x+102,195);ctx.fill();ctx.fillStyle='#2c4e3b';ctx.fillRect(x+12,220,25,35);ctx.fillRect(x+52,220,25,35);}
+for(let x=380;x<920;x+=190){ctx.fillStyle='#704d35';ctx.fillRect(x,190,10,95);ctx.strokeStyle='#3e704d';ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(x+5,198);ctx.quadraticCurveTo(x-30,150,x-55,165);ctx.moveTo(x+5,198);ctx.quadraticCurveTo(x+45,145,x+70,165);ctx.stroke();}
+ctx.fillStyle='#e5d0a2';ctx.fillRect(0,480,w,80);
+}
+function drawFisher(p,i){const x=90+(i%8)*155,y=345+Math.floor(i/8)*75,phase=(frame*.055+i*1.7)%Math.PI*2,cast=(p.casts_completed||0),lift=Math.sin(phase)*3;ctx.save();ctx.translate(x,y+lift);
+// shadow
+ctx.fillStyle='#082c38aa';ctx.beginPath();ctx.ellipse(0,40,26,7,0,0,Math.PI*2);ctx.fill();
+// legs torso head
+ctx.strokeStyle='#29394a';ctx.lineWidth=8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-7,20);ctx.lineTo(-10,39);ctx.moveTo(7,20);ctx.lineTo(12,39);ctx.stroke();
+ctx.fillStyle=['#e07e57','#4b91a6','#8e79ba','#d0a34c'][i%4];roundRect(-17,-13,34,37,8,ctx.fillStyle);
+ctx.fillStyle='#e7b78c';ctx.beginPath();ctx.arc(0,-25,14,0,Math.PI*2);ctx.fill();ctx.fillStyle='#243746';ctx.beginPath();ctx.arc(0,-30,14,Math.PI,Math.PI*2);ctx.fill();ctx.fillRect(-13,-30,26,5);
+// arm and rod
+let pulling=Math.sin(phase)>0.65;ctx.strokeStyle='#e7b78c';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(10,-3);ctx.lineTo(24,pulling?-14:-5);ctx.stroke();ctx.strokeStyle='#5a4432';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(22,-10);ctx.lineTo(72,-68-(pulling?16:0));ctx.stroke();ctx.strokeStyle='#d9e7e5';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(72,-68-(pulling?16:0));ctx.quadraticCurveTo(88,-15,90,42+Math.sin(phase)*4);ctx.stroke();ctx.fillStyle='#ffdf80';ctx.beginPath();ctx.arc(90,42+Math.sin(phase)*4,4,0,Math.PI*2);ctx.fill();
+if(pulling){ctx.fillStyle='#f8df8a';ctx.beginPath();ctx.ellipse(76,-60,12,5,Math.sin(phase),0,Math.PI*2);ctx.fill();}
+ctx.restore();ctx.fillStyle='#f2f7f3';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText((p.display_name||'Pemancing').slice(0,16),x,y+58);ctx.font='11px system-ui';ctx.fillStyle='#d4e7e5';ctx.fillText('Lv '+(p.level||1),x,y+73);
+}
+function render(){frame++;drawWorld();state.sessions.forEach(drawFisher);requestAnimationFrame(render)}
+requestAnimationFrame(render);
+function avatar(){return '<svg class="avatar" viewBox="0 0 40 48"><circle cx="20" cy="11" r="8" fill="#e6b58b"/><path d="M12 9Q20 -1 28 9" fill="#263b4b"/><rect x="10" y="20" width="20" height="19" rx="5" fill="#4f8a91"/><path d="M15 37L13 46M25 37L27 46" stroke="#29394a" stroke-width="5" stroke-linecap="round"/></svg>'}
+const fmt=(v)=>v==null?'—':v;
+function setBoard(prefix,entry){document.getElementById(prefix+'Name').textContent=entry?.display_name||'Belum ada';document.getElementById(prefix+'Metric').textContent=entry?.metric||'—'}
+function renderPlayers(){const ps=state.sessions||[];document.getElementById('players').innerHTML=ps.length?ps.map(p=>'<div class="player">'+avatar()+'<div style="min-width:0"><b>'+escapeHtml(p.display_name)+'</b><small>Lv '+(p.level||1)+' · '+(p.casts_completed||0)+' tarikan · '+Math.ceil(p.remaining_ms/1000)+' dtk</small></div></div>').join(''):'<div class="empty">Menunggu pemain menggunakan /mancing atau /fishing.</div>'}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function refresh(){try{const [s,b]=await Promise.all([fetch('/api/state').then(r=>r.json()),fetch('/api/leaderboard').then(r=>r.json())]);state=s;boards=b;document.getElementById('active').textContent=s.sessions.length+' / '+s.settings.max_slots;document.getElementById('sceneCount').textContent=s.sessions.length+' / '+s.settings.max_slots+' pemancing';document.getElementById('casts').textContent=s.sessions.reduce((n,p)=>n+p.casts_completed,0);document.getElementById('gifts').textContent=s.total_gift_units;document.getElementById('last').textContent=s.last_event||'Belum ada';setBoard('level',b.highest_level);setBoard('big',b.biggest_fish);setBoard('rare',b.highest_rarity);setBoard('gift',b.most_gifts);renderPlayers()}catch(e){document.getElementById('last').textContent='Server offline'}}
+document.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>{world=b.dataset.world;document.querySelectorAll('[data-world]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('worldTitle').textContent=themes[world].title;document.getElementById('sceneLabel').textContent=themes[world].title.toUpperCase()});
+refresh();setInterval(refresh,1000);
+</script></body></html>
