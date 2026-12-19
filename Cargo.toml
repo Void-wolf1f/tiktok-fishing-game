@@ -1,0 +1,15 @@
+[package]
+name = "tiktok-fishing-game"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+rand_chacha = "0.3"
