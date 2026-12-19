@@ -13,10 +13,7 @@
 - Connector is unofficial; see docs/TIKTOK_CONNECTOR.md.
 
 ## Background fishing
-Only viewers currently watching LIVE, including queued viewers, receive background rolls. Offline registered accounts do not fish.
-Allowed: Common, Uncommon, Rare, Trash, Failed. Epic/Legendary/Mythic/Secret are always 0% in background.
-Every attempt is independent; there is no pity counter.
-Odds are defined in src/background_loot.rs and interpolated between anchors.
+Only viewers currently watching LIVE, including queued viewers, receive background rolls. Offline registered accounts do not fish. Allowed: Common, Uncommon, Rare, Trash, Failed. Epic/Legendary/Mythic/Secret are always 0% in background. Every attempt is independent; there is no pity counter. Odds are defined in src/background_loot.rs and interpolated between anchors.
 
 | Level | Common | Uncommon | Rare | Trash | Failed |
 |---:|---:|---:|---:|---:|---:|
@@ -30,18 +27,21 @@ Odds are defined in src/background_loot.rs and interpolated between anchors.
 | 750 | 2% | 18% | 80% | 0% | 0% |
 | 1000 | 1% | 9% | 90% | 0% | 0% |
 
-## Fish assets
-All 25 species from the supplied sprite pack are assigned to Rare. Their codes and unique display accent colors are in assets/fish/rare/manifest.json. Rare's shared rarity color is orange. Species min/max weights and sale prices are not set; sale price remains null.
-
-The source ZIP has 25 PNG sprite sheets, each with 30 rotation frames arranged in an 8x4 grid. The Git repository currently contains the manifest, not the binary PNG sheets. To import the binary sheets, extract the 48px studio full-color sheets named `{code}_nopalette.png` and place them as `assets/fish/rare/sprites/{code}.png`. Do not claim the sprite images are committed until those binaries are actually uploaded.
+## Fish catalogs
+- Common: 120 named fish in assets/fish/common/manifest.json. Name-only; no images required.
+- Uncommon: 75 named fish in assets/fish/uncommon/manifest.json. Name-only; no images required.
+- Rare: 25 species from the supplied sprite pack are assigned to Rare. Their codes and unique display accent colors are in assets/fish/rare/manifest.json. Rare's shared rarity color is orange.
+- Fish codes and accent colors are unique across the Common and Uncommon catalogs. Common rarity color is white; Uncommon rarity color is green.
+- Species min/max weights and sale prices are not set; values remain null.
+- Rare binary PNG sprite sheets are not yet committed. The source ZIP has 25 PNG sprite sheets, each with 30 rotation frames arranged in an 8x4 grid. Extract the 48px studio full-color sheets named `{code}_nopalette.png` and place them as `assets/fish/rare/sprites/{code}.png`. Do not claim the sprite images are committed until those binaries are actually uploaded.
 
 ## Foreground/dock fishing
 Separate from background fishing. It may roll Common through Secret. Its complete rarity table is not finalized. Design milestone: Secret 0% at levels 1–4, rises from level 5 to 5% at level 10, then rises further with level.
 
 ## Deferred
+- Epic, Legendary, Mythic and Secret fish catalogs.
 - Foreground rarity table and XP curve.
-- Common and Uncommon fish catalog.
-- Fish weights and 9,900-stage weight model.
+- Fish weights and 9,900-stage weight model (deliberately postponed).
 - Sell prices and economy.
 - Queue/session policy, gift effects.
 - Renderer, camera, animations, sound, OBS integration, leaderboard.
