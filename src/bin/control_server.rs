@@ -15,7 +15,7 @@ async fn index() -> Html<&'static str> {
     Html(include_str!("../../web/control.html"))
 }
 
-async fn state(State(s): State<Shared>) -> impl IntoResponse {
+async fn get_state(State(s): State<Shared>) -> impl IntoResponse {
     match s.lock() {
         Ok(v) => (StatusCode::OK, Json(v.clone())).into_response(),
         Err(_) => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
@@ -57,7 +57,7 @@ async fn main() {
     });
     let app = Router::new()
         .route("/", get(index))
-        .route("/api/state", get(state))
+        .route("/api/state", get(get_state))
         .route("/api/settings", post(settings))
         .route("/api/event", post(event))
         .with_state(state);
