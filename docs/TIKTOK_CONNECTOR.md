@@ -1,26 +1,9 @@
 # TikTok LIVE connector
-
-## Configuration
-
-The broadcaster username is configured as ______zav in config/game.json. This is the streamer account whose LIVE room is read, not the player identity.
-
-## Runtime
-
-Run on the streamer PC:
-
-    npm install
-    npm run live
-
-The process emits one JSON object per line: connector_starting, connector_connected, chat_command, gift_event, viewer_stats, connector_error, connector_failed, live_disconnected.
-
-Only /mancing and /fishing trigger chat_command, with case-insensitive exact matching. No purchases, upgrades, buffs, or other comment commands are enabled yet.
-
-## Player identity
-
-Events include TikTok numeric user ID where available, mutable unique username, and nickname. The game database must use its own permanent internal player ID; do not use TikTok username as the primary key.
-
-## Operational caveats
-
-This is an unofficial reverse-engineered client, not a TikTok-supported API. TikTok may change the protocol or restrict access. Connection may fail even with a correct username. This adapter listens to public room events and does not send chat messages or require account cookies.
-
-Gift events are forwarded but no in-game reward is assigned yet. Gift-to-session extension rules remain undecided.
+Start the Rust control server first, then run npm install and npm run live in a second terminal.
+Open the dashboard at http://127.0.0.1:8787.
+The connector forwards /mancing and /fishing chat commands, gifts, Like events, Follow and Share to the Rust control API. Set FISHING_CONTROL_URL to override the local API URL.
+Trigger keys: gift:<gift_id>, likes:<room_like_threshold>, follow, share. Each trigger configures speed (1–100x), fish chance multiplier, weight chance multiplier and duration.
+Follow, Share and room Like milestones apply buffs to all active fishing players. A configured gift applies to its sender if they occupy a slot.
+Settings persist in config/control-settings.json; active player sessions reset when the server stops.
+This connector uses an unofficial reverse-engineered TikTok client. Upstream event names and payload fields can change. Validate Like batch counts and gift streak behavior on a real LIVE session before relying on milestone automation.
+Important: buff multipliers are currently stored and displayed but not yet applied to fish RNG or weight RNG. Casts remain interval counters, not actual fish catches. A 17th player is rejected; no waiting queue exists.
