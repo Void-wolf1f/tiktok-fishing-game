@@ -27,19 +27,33 @@ Only viewers currently watching LIVE, including queued viewers, receive backgrou
 | 750 | 2% | 18% | 80% | 0% | 0% |
 | 1000 | 1% | 9% | 90% | 0% | 0% |
 
-## Fish weight model
-Each successful fish catch makes one independent hidden integer roll, K, uniformly from 1 through 9,900 inclusive. The roll is converted to a multiplier:
+## Fish weight and stage probability model
+Each successful catch rolls a hidden stage K from 1 through 9,900. The cumulative probability of reaching at least stage K is:
 
-`M(K) = 1.1 + 0.005 × K × (K + 1)`
+`T(K) = 1 + 2 + ... + K = K × (K + 1) / 2`
 
-Final weight is:
+`P(reach at least K) = 1 / T(K)`
 
-`W = W_min × M(K)`
+Examples: K1 = 1/1; K2 = 1/3; K3 = 1/6; K100 = 1/5,050; K1000 = 1/500,500; K9900 = 1/49,009,950.
 
-- `W_min` is the configured minimum weight for that fish species, and the final weight uses the same unit (for example, grams).
-- The maximum roll is possible but very unlikely to occur on any particular catch; there is no pity or guaranteed progression to larger rolls.
-- The code is in `src/fish_weight.rs`; it validates the roll range and minimum weight and includes unit tests.
-- Species-specific `W_min` values and display rounding are not configured yet.
+These are cumulative threshold probabilities, not mutually exclusive exact-stage probabilities. Exact-stage probability is `P(K) = P(reach K) - P(reach K+1)`; for K9900 it is `1/49,009,950`.
+
+The implementation starts at K1 and advances from K to K+1 with probability `K/(K+2)`. This produces the specified cumulative probabilities without iterating through 49,009,950 outcomes.
+
+Weight multiplier: `M(K) = 1.1 + 0.005 × K × (K + 1)`.
+
+Final fish weight: `W = W_min × M(K)`. `W_min` is the configured minimum weight for that fish species; final weight uses the same unit. There is no pity counter or guaranteed progression. Species-specific minimum weights and display rounding are not configured yet.
+
+## Fish EXP
+EXP is awarded for a successful fish catch, using actual caught weight in grams and the same K stage:
+
+`EXP = (10 × actual_weight_grams) × (K × 10%)`
+
+Equivalently, `EXP = actual_weight_grams × K`.
+
+Example: a 100 kg fish (100,000 g) at K1000 awards 100,000,000 EXP. Base EXP rate is 10 EXP per gram. Implementation: `src/fish_exp.rs`.
+
+Level-up thresholds and per-level EXP reset/overflow handling are not implemented here; those still need to be finalized.
 
 ## Fish catalogs
 - Common: 120 named fish in assets/fish/common/manifest.json. Name-only; no images required.
@@ -54,7 +68,7 @@ Separate from background fishing. It may roll Common through Secret. Its complet
 
 ## Deferred
 - Epic, Legendary, Mythic and Secret fish catalogs.
-- Foreground rarity table and XP curve (not yet agreed).
+- Foreground rarity table and level-up threshold curve.
 - Species-specific minimum weights, display rounding, sell prices and economy.
 - Queue/session policy, gift effects.
 - Renderer, camera, animations, sound, OBS integration, leaderboard.
