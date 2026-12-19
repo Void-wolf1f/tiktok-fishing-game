@@ -1,24 +1,22 @@
 # Game design notes
 
-## Runtime architecture
+## Architecture
 - One local simulation on the streamer's PC, captured through OBS.
-- TikTok LIVE connector receives room events and emits JSON Lines for the game process.
-- Viewers are not separate networked clients.
-- Permanent internal player IDs are separate from mutable TikTok usernames.
-- Up to 16 visible/active dock players is the current design constraint; queue duration and repeat-entry policy remain undecided.
+- TikTok LIVE connector forwards comments and gifts as JSON Lines.
+- Player database uses permanent internal IDs, not mutable TikTok usernames.
+- Up to 16 visible dock players is the current design constraint; queue/session policy remains open.
 
-## TikTok commands
-- Broadcaster username: ______zav.
-- Exact commands: /Mancing, /Fishing, case-insensitive.
-- Ordinary text, embedded commands, and partial matches do not trigger.
-- Future purchases/upgrades/buffs may use slash-prefixed unique codes, but are not enabled.
+## TikTok LIVE
+- Broadcaster username: `______zav` (config/game.json).
+- Commands: `/Mancing`, `/Fishing`; case-insensitive exact whole-message match.
+- Gift events are captured, but gift effects are not yet assigned.
+- Connector is unofficial; see docs/TIKTOK_CONNECTOR.md.
 
 ## Background fishing
-Background rolls apply to viewers currently watching LIVE, including viewers waiting in queue. Registered users who are not watching LIVE do not fish.
-
-Allowed outcomes: Common, Uncommon, Rare, Trash, Failed. Epic, Legendary, Mythic, Secret are exactly 0% in background at every level.
-
-The weighted table in src/background_loot.rs is level-scaled from 1 to 1,000, interpolated between anchors, and each roll is independent (no pity).
+Only viewers currently watching LIVE, including queued viewers, receive background rolls. Offline registered accounts do not fish.
+Allowed: Common, Uncommon, Rare, Trash, Failed. Epic/Legendary/Mythic/Secret are always 0% in background.
+Every attempt is independent; there is no pity counter.
+Odds are defined in src/background_loot.rs and interpolated between anchors.
 
 | Level | Common | Uncommon | Rare | Trash | Failed |
 |---:|---:|---:|---:|---:|---:|
@@ -30,13 +28,20 @@ The weighted table in src/background_loot.rs is level-scaled from 1 to 1,000, in
 | 250 | 10% | 30% | 60% | 0% | 0% |
 | 500 | 5% | 25% | 70% | 0% | 0% |
 | 750 | 2% | 18% | 80% | 0% | 0% |
-| 1,000 | 1% | 9% | 90% | 0% | 0% |
+| 1000 | 1% | 9% | 90% | 0% | 0% |
 
-## Fish assets and rarity
-The supplied 2D Fish Sprites Pack contains 25 species. The agreed classification is all 25 supplied species belong to Rare. Common and Uncommon species are to be authored separately later. Per-species accent colors distinguish the 25 Rare fish; the shared rarity color remains orange. Fish weight ranges and sell prices are not assigned yet; sell prices remain unset.
+## Fish assets
+All 25 species from the supplied sprite pack are assigned to Rare. Their codes and unique display accent colors are in assets/fish/rare/manifest.json. Rare's shared rarity color is orange. Species min/max weights and sale prices are not set; sale price remains null.
 
-## Foreground fishing
-Dock/foreground fishing is distinct from background fishing and may access Common through Secret. Its complete rarity table and level curve are not finalized. Design milestone discussed: Secret is 0% at levels 1–4, rises from level 5 to 5% at level 10, then continues increasing with level. Do not apply foreground odds to background rolls.
+The source ZIP has 25 PNG sprite sheets, each with 30 rotation frames arranged in an 8x4 grid. The Git repository currently contains the manifest, not the binary PNG sheets. To import the binary sheets, extract the 48px studio full-color sheets named `{code}_nopalette.png` and place them as `assets/fish/rare/sprites/{code}.png`. Do not claim the sprite images are committed until those binaries are actually uploaded.
+
+## Foreground/dock fishing
+Separate from background fishing. It may roll Common through Secret. Its complete rarity table is not finalized. Design milestone: Secret 0% at levels 1–4, rises from level 5 to 5% at level 10, then rises further with level.
 
 ## Deferred
-Full foreground rarity table, fish weight RNG and 9,900-value model, species min/max weights and sell prices, XP formula, queue/session rules and gift effects, rendering/animations/audio/OBS, leaderboard.
+- Foreground rarity table and XP curve.
+- Common and Uncommon fish catalog.
+- Fish weights and 9,900-stage weight model.
+- Sell prices and economy.
+- Queue/session policy, gift effects.
+- Renderer, camera, animations, sound, OBS integration, leaderboard.
