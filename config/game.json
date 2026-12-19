@@ -1,0 +1,6 @@
+{
+  "tiktok": { "username": "______zav" },
+  "commands": { "joinFishing": ["/mancing", "/fishing"] },
+  "queue": { "maxVisiblePlayers": 16 },
+  "player": { "minLevel": 1, "maxLevel": 1000 }
+}
