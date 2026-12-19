@@ -27,6 +27,20 @@ Only viewers currently watching LIVE, including queued viewers, receive backgrou
 | 750 | 2% | 18% | 80% | 0% | 0% |
 | 1000 | 1% | 9% | 90% | 0% | 0% |
 
+## Fish weight model
+Each successful fish catch makes one independent hidden integer roll, K, uniformly from 1 through 9,900 inclusive. The roll is converted to a multiplier:
+
+`M(K) = 1.1 + 0.005 × K × (K + 1)`
+
+Final weight is:
+
+`W = W_min × M(K)`
+
+- `W_min` is the configured minimum weight for that fish species, and the final weight uses the same unit (for example, grams).
+- The maximum roll is possible but very unlikely to occur on any particular catch; there is no pity or guaranteed progression to larger rolls.
+- The code is in `src/fish_weight.rs`; it validates the roll range and minimum weight and includes unit tests.
+- Species-specific `W_min` values and display rounding are not configured yet.
+
 ## Fish catalogs
 - Common: 120 named fish in assets/fish/common/manifest.json. Name-only; no images required.
 - Uncommon: 75 named fish in assets/fish/uncommon/manifest.json. Name-only; no images required.
@@ -40,8 +54,7 @@ Separate from background fishing. It may roll Common through Secret. Its complet
 
 ## Deferred
 - Epic, Legendary, Mythic and Secret fish catalogs.
-- Foreground rarity table and XP curve.
-- Fish weights and 9,900-stage weight model (deliberately postponed).
-- Sell prices and economy.
+- Foreground rarity table and XP curve (not yet agreed).
+- Species-specific minimum weights, display rounding, sell prices and economy.
 - Queue/session policy, gift effects.
 - Renderer, camera, animations, sound, OBS integration, leaderboard.
