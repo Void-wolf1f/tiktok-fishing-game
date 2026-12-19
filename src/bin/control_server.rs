@@ -1,71 +1,11 @@
-use axum::{
-    extract::State,
-    http::StatusCode,
-    response::{Html, IntoResponse},
-    routing::{get, post},
-    Json, Router,
-};
-use std::sync::{Arc, Mutex};
-use std::time::Duration;
-use tiktok_fishing_game::control::{ControlSettings, ControlState, LiveEvent};
-
-type Shared = Arc<Mutex<ControlState>>;
-
-async fn index() -> Html<&'static str> {
-    Html(include_str!("../../web/control.html"))
-}
-
-async fn get_state(State(s): State<Shared>) -> impl IntoResponse {
-    match s.lock() {
-        Ok(v) => (StatusCode::OK, Json(v.clone())).into_response(),
-        Err(_) => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
-    }
-}
-
-async fn settings(State(s): State<Shared>, Json(v): Json<ControlSettings>) -> impl IntoResponse {
-    match s.lock() {
-        Ok(mut state) => {
-            state.apply_settings(v);
-            (StatusCode::OK, Json(state.clone())).into_response()
-        }
-        Err(_) => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
-    }
-}
-
-async fn event(State(s): State<Shared>, Json(v): Json<LiveEvent>) -> impl IntoResponse {
-    match s.lock() {
-        Ok(mut state) => {
-            state.apply_event(v);
-            (StatusCode::ACCEPTED, Json(state.clone())).into_response()
-        }
-        Err(_) => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
-    }
-}
-
-#[tokio::main]
-async fn main() {
-    let state = Arc::new(Mutex::new(ControlState::default()));
-    let clock = Arc::clone(&state);
-    tokio::spawn(async move {
-        let mut ticker = tokio::time::interval(Duration::from_millis(100));
-        loop {
-            ticker.tick().await;
-            if let Ok(mut state) = clock.lock() {
-                state.advance_time(100);
-            }
-        }
-    });
-    let app = Router::new()
-        .route("/", get(index))
-        .route("/api/state", get(get_state))
-        .route("/api/settings", post(settings))
-        .route("/api/event", post(event))
-        .with_state(state);
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:8787")
-        .await
-        .expect("bind control server");
-    println!("Fishing Control: http://127.0.0.1:8787");
-    axum::serve(listener, app)
-        .await
-        .expect("serve control panel");
-}
+use axum::{extract::State,http::StatusCode,response::{Html,IntoResponse},routing::{get,post},Json,Router};
+use std::{fs,sync::{Arc,Mutex},time::Duration};
+use tiktok_fishing_game::control::{ControlAction,ControlSettings,ControlState,LiveEvent};
+type Shared=Arc<Mutex<ControlState>>;
+const SETTINGS_PATH:&str="config/control-settings.json";
+async fn index()->Html<&'static str>{Html(include_str!("../../web/control.html"))}
+async fn get_state(State(s):State<Shared>)->impl IntoResponse{match s.lock(){Ok(v)=>(StatusCode::OK,Json(v.clone())).into_response(),Err(_)=>StatusCode::INTERNAL_SERVER_ERROR.into_response()}}
+async fn settings(State(s):State<Shared>,Json(v):Json<ControlSettings>)->impl IntoResponse{let mut state=match s.lock(){Ok(v)=>v,Err(_)=>return StatusCode::INTERNAL_SERVER_ERROR.into_response()};state.apply_settings(v);if let Err(e)=fs::write(SETTINGS_PATH,serde_json::to_vec_pretty(&state.settings).unwrap_or_default()){return(StatusCode::INTERNAL_SERVER_ERROR,format!("settings write failed: {e}")).into_response();}(StatusCode::OK,Json(state.clone())).into_response()}
+async fn event(State(s):State<Shared>,Json(v):Json<LiveEvent>)->impl IntoResponse{match s.lock(){Ok(mut state)=>{state.apply_event(v);(StatusCode::ACCEPTED,Json(state.clone())).into_response()},Err(_)=>StatusCode::INTERNAL_SERVER_ERROR.into_response()}}
+async fn action(State(s):State<Shared>,Json(v):Json<ControlAction>)->impl IntoResponse{match s.lock(){Ok(mut state)=>{state.apply_action(v);(StatusCode::OK,Json(state.clone())).into_response()},Err(_)=>StatusCode::INTERNAL_SERVER_ERROR.into_response()}}
+#[tokio::main]async fn main(){let mut initial=ControlState::default();if let Ok(raw)=fs::read_to_string(SETTINGS_PATH){if let Ok(saved)=serde_json::from_str::<ControlSettings>(&raw){initial.apply_settings(saved);}}let state=Arc::new(Mutex::new(initial));let clock=Arc::clone(&state);tokio::spawn(async move{let mut ticker=tokio::time::interval(Duration::from_millis(100));loop{ticker.tick().await;if let Ok(mut state)=clock.lock(){state.advance_time(100);}}});let app=Router::new().route("/",get(index)).route("/api/state",get(get_state)).route("/api/settings",post(settings)).route("/api/event",post(event)).route("/api/action",post(action)).with_state(state);let listener=tokio::net::TcpListener::bind("127.0.0.1:8787").await.expect("bind control server");println!("Fishing Control: http://127.0.0.1:8787");axum::serve(listener,app).await.expect("serve control panel");}
