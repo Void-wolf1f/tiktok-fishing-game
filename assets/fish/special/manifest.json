@@ -1,0 +1,911 @@
+{
+  "version": 1,
+  "source_archive": "fish_game_assets.zip",
+  "total_creatures": 61,
+  "rarity_order": [
+    "epic",
+    "legendary",
+    "mythic",
+    "secret"
+  ],
+  "creatures": [
+    {
+      "id": "epic_01",
+      "name": "Ikan Angel Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_01/icon.png",
+      "frames": [
+        "epic/epic_01/frame_01.png",
+        "epic/epic_01/frame_02.png",
+        "epic/epic_01/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_02",
+      "name": "Koi Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_02/icon.png",
+      "frames": [
+        "epic/epic_02/frame_01.png",
+        "epic/epic_02/frame_02.png",
+        "epic/epic_02/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_03",
+      "name": "Ikan Buntal Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_03/icon.png",
+      "frames": [
+        "epic/epic_03/frame_01.png",
+        "epic/epic_03/frame_02.png",
+        "epic/epic_03/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_04",
+      "name": "Cupang Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_04/icon.png",
+      "frames": [
+        "epic/epic_04/frame_01.png",
+        "epic/epic_04/frame_02.png",
+        "epic/epic_04/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_05",
+      "name": "Kuda Laut Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_05/icon.png",
+      "frames": [
+        "epic/epic_05/frame_01.png",
+        "epic/epic_05/frame_02.png",
+        "epic/epic_05/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_06",
+      "name": "Pari Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_06/icon.png",
+      "frames": [
+        "epic/epic_06/frame_01.png",
+        "epic/epic_06/frame_02.png",
+        "epic/epic_06/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_07",
+      "name": "Belut Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_07/icon.png",
+      "frames": [
+        "epic/epic_07/frame_01.png",
+        "epic/epic_07/frame_02.png",
+        "epic/epic_07/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_08",
+      "name": "Lele Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_08/icon.png",
+      "frames": [
+        "epic/epic_08/frame_01.png",
+        "epic/epic_08/frame_02.png",
+        "epic/epic_08/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_09",
+      "name": "Ubur-ubur Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_09/icon.png",
+      "frames": [
+        "epic/epic_09/frame_01.png",
+        "epic/epic_09/frame_02.png",
+        "epic/epic_09/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_10",
+      "name": "Cumi Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_10/icon.png",
+      "frames": [
+        "epic/epic_10/frame_01.png",
+        "epic/epic_10/frame_02.png",
+        "epic/epic_10/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_11",
+      "name": "Hiu Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_11/icon.png",
+      "frames": [
+        "epic/epic_11/frame_01.png",
+        "epic/epic_11/frame_02.png",
+        "epic/epic_11/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_12",
+      "name": "Ikan Singa Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_12/icon.png",
+      "frames": [
+        "epic/epic_12/frame_01.png",
+        "epic/epic_12/frame_02.png",
+        "epic/epic_12/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_13",
+      "name": "Diskus Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_13/icon.png",
+      "frames": [
+        "epic/epic_13/frame_01.png",
+        "epic/epic_13/frame_02.png",
+        "epic/epic_13/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_14",
+      "name": "Guppy Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_14/icon.png",
+      "frames": [
+        "epic/epic_14/frame_01.png",
+        "epic/epic_14/frame_02.png",
+        "epic/epic_14/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_15",
+      "name": "Axolotl Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_15/icon.png",
+      "frames": [
+        "epic/epic_15/frame_01.png",
+        "epic/epic_15/frame_02.png",
+        "epic/epic_15/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_16",
+      "name": "Ikan Badut Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_16/icon.png",
+      "frames": [
+        "epic/epic_16/frame_01.png",
+        "epic/epic_16/frame_02.png",
+        "epic/epic_16/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_17",
+      "name": "Ikan Tang Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_17/icon.png",
+      "frames": [
+        "epic/epic_17/frame_01.png",
+        "epic/epic_17/frame_02.png",
+        "epic/epic_17/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_18",
+      "name": "Ikan Mas Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_18/icon.png",
+      "frames": [
+        "epic/epic_18/frame_01.png",
+        "epic/epic_18/frame_02.png",
+        "epic/epic_18/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_19",
+      "name": "Ikan Todak Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_19/icon.png",
+      "frames": [
+        "epic/epic_19/frame_01.png",
+        "epic/epic_19/frame_02.png",
+        "epic/epic_19/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_20",
+      "name": "Ikan Terbang Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_20/icon.png",
+      "frames": [
+        "epic/epic_20/frame_01.png",
+        "epic/epic_20/frame_02.png",
+        "epic/epic_20/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_21",
+      "name": "Ikan Matahari Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_21/icon.png",
+      "frames": [
+        "epic/epic_21/frame_01.png",
+        "epic/epic_21/frame_02.png",
+        "epic/epic_21/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_22",
+      "name": "Ikan Jarum Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_22/icon.png",
+      "frames": [
+        "epic/epic_22/frame_01.png",
+        "epic/epic_22/frame_02.png",
+        "epic/epic_22/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_23",
+      "name": "Ikan Kotak Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_23/icon.png",
+      "frames": [
+        "epic/epic_23/frame_01.png",
+        "epic/epic_23/frame_02.png",
+        "epic/epic_23/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_24",
+      "name": "Ikan Katak Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_24/icon.png",
+      "frames": [
+        "epic/epic_24/frame_01.png",
+        "epic/epic_24/frame_02.png",
+        "epic/epic_24/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_25",
+      "name": "Naga Daun Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_25/icon.png",
+      "frames": [
+        "epic/epic_25/frame_01.png",
+        "epic/epic_25/frame_02.png",
+        "epic/epic_25/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_26",
+      "name": "Gurita Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_26/icon.png",
+      "frames": [
+        "epic/epic_26/frame_01.png",
+        "epic/epic_26/frame_02.png",
+        "epic/epic_26/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_27",
+      "name": "Kelomang Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_27/icon.png",
+      "frames": [
+        "epic/epic_27/frame_01.png",
+        "epic/epic_27/frame_02.png",
+        "epic/epic_27/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_28",
+      "name": "Udang Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_28/icon.png",
+      "frames": [
+        "epic/epic_28/frame_01.png",
+        "epic/epic_28/frame_02.png",
+        "epic/epic_28/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_29",
+      "name": "Siput Laut Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_29/icon.png",
+      "frames": [
+        "epic/epic_29/frame_01.png",
+        "epic/epic_29/frame_02.png",
+        "epic/epic_29/frame_03.png"
+      ]
+    },
+    {
+      "id": "epic_30",
+      "name": "Penyu Ungu",
+      "rarity": "epic",
+      "frame_count": 3,
+      "animation_fps": 6,
+      "icon": "epic/epic_30/icon.png",
+      "frames": [
+        "epic/epic_30/frame_01.png",
+        "epic/epic_30/frame_02.png",
+        "epic/epic_30/frame_03.png"
+      ]
+    },
+    {
+      "id": "legendary_01",
+      "name": "Kuda Laut Naga Kristal",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_01/icon.png",
+      "frames": [
+        "legendary/legendary_01/frame_01.png",
+        "legendary/legendary_01/frame_02.png",
+        "legendary/legendary_01/frame_03.png",
+        "legendary/legendary_01/frame_04.png",
+        "legendary/legendary_01/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_02",
+      "name": "Ratu Ubur-ubur Lentera",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_02/icon.png",
+      "frames": [
+        "legendary/legendary_02/frame_01.png",
+        "legendary/legendary_02/frame_02.png",
+        "legendary/legendary_02/frame_03.png",
+        "legendary/legendary_02/frame_04.png",
+        "legendary/legendary_02/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_03",
+      "name": "Axolotl Kristal Merah",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_03/icon.png",
+      "frames": [
+        "legendary/legendary_03/frame_01.png",
+        "legendary/legendary_03/frame_02.png",
+        "legendary/legendary_03/frame_03.png",
+        "legendary/legendary_03/frame_04.png",
+        "legendary/legendary_03/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_04",
+      "name": "Naga Karang Merah",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_04/icon.png",
+      "frames": [
+        "legendary/legendary_04/frame_01.png",
+        "legendary/legendary_04/frame_02.png",
+        "legendary/legendary_04/frame_03.png",
+        "legendary/legendary_04/frame_04.png",
+        "legendary/legendary_04/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_05",
+      "name": "Naga Koi Rubi",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_05/icon.png",
+      "frames": [
+        "legendary/legendary_05/frame_01.png",
+        "legendary/legendary_05/frame_02.png",
+        "legendary/legendary_05/frame_03.png",
+        "legendary/legendary_05/frame_04.png",
+        "legendary/legendary_05/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_06",
+      "name": "Ikan Phoenix Merah",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_06/icon.png",
+      "frames": [
+        "legendary/legendary_06/frame_01.png",
+        "legendary/legendary_06/frame_02.png",
+        "legendary/legendary_06/frame_03.png",
+        "legendary/legendary_06/frame_04.png",
+        "legendary/legendary_06/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_07",
+      "name": "Raja Kepiting Merah",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_07/icon.png",
+      "frames": [
+        "legendary/legendary_07/frame_01.png",
+        "legendary/legendary_07/frame_02.png",
+        "legendary/legendary_07/frame_03.png",
+        "legendary/legendary_07/frame_04.png",
+        "legendary/legendary_07/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_08",
+      "name": "Naga Laut Merah",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_08/icon.png",
+      "frames": [
+        "legendary/legendary_08/frame_01.png",
+        "legendary/legendary_08/frame_02.png",
+        "legendary/legendary_08/frame_03.png",
+        "legendary/legendary_08/frame_04.png",
+        "legendary/legendary_08/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_09",
+      "name": "Pari Kristal Rubi",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_09/icon.png",
+      "frames": [
+        "legendary/legendary_09/frame_01.png",
+        "legendary/legendary_09/frame_02.png",
+        "legendary/legendary_09/frame_03.png",
+        "legendary/legendary_09/frame_04.png",
+        "legendary/legendary_09/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_10",
+      "name": "Penyu Kristal Rubi",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_10/icon.png",
+      "frames": [
+        "legendary/legendary_10/frame_01.png",
+        "legendary/legendary_10/frame_02.png",
+        "legendary/legendary_10/frame_03.png",
+        "legendary/legendary_10/frame_04.png",
+        "legendary/legendary_10/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_11",
+      "name": "Gurita Penyihir Merah",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_11/icon.png",
+      "frames": [
+        "legendary/legendary_11/frame_01.png",
+        "legendary/legendary_11/frame_02.png",
+        "legendary/legendary_11/frame_03.png",
+        "legendary/legendary_11/frame_04.png",
+        "legendary/legendary_11/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_12",
+      "name": "Paus Rubi",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_12/icon.png",
+      "frames": [
+        "legendary/legendary_12/frame_01.png",
+        "legendary/legendary_12/frame_02.png",
+        "legendary/legendary_12/frame_03.png",
+        "legendary/legendary_12/frame_04.png",
+        "legendary/legendary_12/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_13",
+      "name": "Hippocampus Merah",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_13/icon.png",
+      "frames": [
+        "legendary/legendary_13/frame_01.png",
+        "legendary/legendary_13/frame_02.png",
+        "legendary/legendary_13/frame_03.png",
+        "legendary/legendary_13/frame_04.png",
+        "legendary/legendary_13/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_14",
+      "name": "Naga Belut Merah",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_14/icon.png",
+      "frames": [
+        "legendary/legendary_14/frame_01.png",
+        "legendary/legendary_14/frame_02.png",
+        "legendary/legendary_14/frame_03.png",
+        "legendary/legendary_14/frame_04.png",
+        "legendary/legendary_14/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_15",
+      "name": "Ratu Cumi Merah",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_15/icon.png",
+      "frames": [
+        "legendary/legendary_15/frame_01.png",
+        "legendary/legendary_15/frame_02.png",
+        "legendary/legendary_15/frame_03.png",
+        "legendary/legendary_15/frame_04.png",
+        "legendary/legendary_15/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_16",
+      "name": "Katak Baja Merah",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_16/icon.png",
+      "frames": [
+        "legendary/legendary_16/frame_01.png",
+        "legendary/legendary_16/frame_02.png",
+        "legendary/legendary_16/frame_03.png",
+        "legendary/legendary_16/frame_04.png",
+        "legendary/legendary_16/frame_05.png"
+      ]
+    },
+    {
+      "id": "legendary_17",
+      "name": "Naga Kupu-kupu Merah",
+      "rarity": "legendary",
+      "frame_count": 5,
+      "animation_fps": 8,
+      "icon": "legendary/legendary_17/icon.png",
+      "frames": [
+        "legendary/legendary_17/frame_01.png",
+        "legendary/legendary_17/frame_02.png",
+        "legendary/legendary_17/frame_03.png",
+        "legendary/legendary_17/frame_04.png",
+        "legendary/legendary_17/frame_05.png"
+      ]
+    },
+    {
+      "id": "mythic_01",
+      "name": "Penyu Pulau Emas",
+      "rarity": "mythic",
+      "frame_count": 7,
+      "animation_fps": 10,
+      "icon": "mythic/mythic_01/icon.png",
+      "frames": [
+        "mythic/mythic_01/frame_01.png",
+        "mythic/mythic_01/frame_02.png",
+        "mythic/mythic_01/frame_03.png",
+        "mythic/mythic_01/frame_04.png",
+        "mythic/mythic_01/frame_05.png",
+        "mythic/mythic_01/frame_06.png",
+        "mythic/mythic_01/frame_07.png"
+      ]
+    },
+    {
+      "id": "mythic_02",
+      "name": "Pari Langit Emas",
+      "rarity": "mythic",
+      "frame_count": 7,
+      "animation_fps": 10,
+      "icon": "mythic/mythic_02/icon.png",
+      "frames": [
+        "mythic/mythic_02/frame_01.png",
+        "mythic/mythic_02/frame_02.png",
+        "mythic/mythic_02/frame_03.png",
+        "mythic/mythic_02/frame_04.png",
+        "mythic/mythic_02/frame_05.png",
+        "mythic/mythic_02/frame_06.png",
+        "mythic/mythic_02/frame_07.png"
+      ]
+    },
+    {
+      "id": "mythic_03",
+      "name": "Kraken Kuil Emas",
+      "rarity": "mythic",
+      "frame_count": 7,
+      "animation_fps": 10,
+      "icon": "mythic/mythic_03/icon.png",
+      "frames": [
+        "mythic/mythic_03/frame_01.png",
+        "mythic/mythic_03/frame_02.png",
+        "mythic/mythic_03/frame_03.png",
+        "mythic/mythic_03/frame_04.png",
+        "mythic/mythic_03/frame_05.png",
+        "mythic/mythic_03/frame_06.png",
+        "mythic/mythic_03/frame_07.png"
+      ]
+    },
+    {
+      "id": "mythic_04",
+      "name": "Phoenix Emas",
+      "rarity": "mythic",
+      "frame_count": 7,
+      "animation_fps": 10,
+      "icon": "mythic/mythic_04/icon.png",
+      "frames": [
+        "mythic/mythic_04/frame_01.png",
+        "mythic/mythic_04/frame_02.png",
+        "mythic/mythic_04/frame_03.png",
+        "mythic/mythic_04/frame_04.png",
+        "mythic/mythic_04/frame_05.png",
+        "mythic/mythic_04/frame_06.png",
+        "mythic/mythic_04/frame_07.png"
+      ]
+    },
+    {
+      "id": "mythic_05",
+      "name": "Kuda Laut Matahari",
+      "rarity": "mythic",
+      "frame_count": 7,
+      "animation_fps": 10,
+      "icon": "mythic/mythic_05/icon.png",
+      "frames": [
+        "mythic/mythic_05/frame_01.png",
+        "mythic/mythic_05/frame_02.png",
+        "mythic/mythic_05/frame_03.png",
+        "mythic/mythic_05/frame_04.png",
+        "mythic/mythic_05/frame_05.png",
+        "mythic/mythic_05/frame_06.png",
+        "mythic/mythic_05/frame_07.png"
+      ]
+    },
+    {
+      "id": "mythic_06",
+      "name": "Paus Jam Emas",
+      "rarity": "mythic",
+      "frame_count": 7,
+      "animation_fps": 10,
+      "icon": "mythic/mythic_06/icon.png",
+      "frames": [
+        "mythic/mythic_06/frame_01.png",
+        "mythic/mythic_06/frame_02.png",
+        "mythic/mythic_06/frame_03.png",
+        "mythic/mythic_06/frame_04.png",
+        "mythic/mythic_06/frame_05.png",
+        "mythic/mythic_06/frame_06.png",
+        "mythic/mythic_06/frame_07.png"
+      ]
+    },
+    {
+      "id": "mythic_07",
+      "name": "Griffin Emas",
+      "rarity": "mythic",
+      "frame_count": 7,
+      "animation_fps": 10,
+      "icon": "mythic/mythic_07/icon.png",
+      "frames": [
+        "mythic/mythic_07/frame_01.png",
+        "mythic/mythic_07/frame_02.png",
+        "mythic/mythic_07/frame_03.png",
+        "mythic/mythic_07/frame_04.png",
+        "mythic/mythic_07/frame_05.png",
+        "mythic/mythic_07/frame_06.png",
+        "mythic/mythic_07/frame_07.png"
+      ]
+    },
+    {
+      "id": "mythic_08",
+      "name": "Naga Rusa Rasi Bintang",
+      "rarity": "mythic",
+      "frame_count": 7,
+      "animation_fps": 10,
+      "icon": "mythic/mythic_08/icon.png",
+      "frames": [
+        "mythic/mythic_08/frame_01.png",
+        "mythic/mythic_08/frame_02.png",
+        "mythic/mythic_08/frame_03.png",
+        "mythic/mythic_08/frame_04.png",
+        "mythic/mythic_08/frame_05.png",
+        "mythic/mythic_08/frame_06.png",
+        "mythic/mythic_08/frame_07.png"
+      ]
+    },
+    {
+      "id": "mythic_09",
+      "name": "Ubur-ubur Katedral Emas",
+      "rarity": "mythic",
+      "frame_count": 7,
+      "animation_fps": 10,
+      "icon": "mythic/mythic_09/icon.png",
+      "frames": [
+        "mythic/mythic_09/frame_01.png",
+        "mythic/mythic_09/frame_02.png",
+        "mythic/mythic_09/frame_03.png",
+        "mythic/mythic_09/frame_04.png",
+        "mythic/mythic_09/frame_05.png",
+        "mythic/mythic_09/frame_06.png",
+        "mythic/mythic_09/frame_07.png"
+      ]
+    },
+    {
+      "id": "secret_01_air",
+      "name": "Leviathan Air",
+      "rarity": "secret",
+      "element": "air",
+      "frame_count": 9,
+      "animation_fps": 12,
+      "icon": "secret/secret_01_air/icon.png",
+      "frames": [
+        "secret/secret_01_air/frame_01.png",
+        "secret/secret_01_air/frame_02.png",
+        "secret/secret_01_air/frame_03.png",
+        "secret/secret_01_air/frame_04.png",
+        "secret/secret_01_air/frame_05.png",
+        "secret/secret_01_air/frame_06.png",
+        "secret/secret_01_air/frame_07.png",
+        "secret/secret_01_air/frame_08.png",
+        "secret/secret_01_air/frame_09.png"
+      ]
+    },
+    {
+      "id": "secret_02_angin",
+      "name": "Hydra Angin",
+      "rarity": "secret",
+      "element": "angin",
+      "frame_count": 9,
+      "animation_fps": 12,
+      "icon": "secret/secret_02_angin/icon.png",
+      "frames": [
+        "secret/secret_02_angin/frame_01.png",
+        "secret/secret_02_angin/frame_02.png",
+        "secret/secret_02_angin/frame_03.png",
+        "secret/secret_02_angin/frame_04.png",
+        "secret/secret_02_angin/frame_05.png",
+        "secret/secret_02_angin/frame_06.png",
+        "secret/secret_02_angin/frame_07.png",
+        "secret/secret_02_angin/frame_08.png",
+        "secret/secret_02_angin/frame_09.png"
+      ]
+    },
+    {
+      "id": "secret_03_tanah",
+      "name": "Penyu Naga Tanah",
+      "rarity": "secret",
+      "element": "tanah",
+      "frame_count": 9,
+      "animation_fps": 12,
+      "icon": "secret/secret_03_tanah/icon.png",
+      "frames": [
+        "secret/secret_03_tanah/frame_01.png",
+        "secret/secret_03_tanah/frame_02.png",
+        "secret/secret_03_tanah/frame_03.png",
+        "secret/secret_03_tanah/frame_04.png",
+        "secret/secret_03_tanah/frame_05.png",
+        "secret/secret_03_tanah/frame_06.png",
+        "secret/secret_03_tanah/frame_07.png",
+        "secret/secret_03_tanah/frame_08.png",
+        "secret/secret_03_tanah/frame_09.png"
+      ]
+    },
+    {
+      "id": "secret_04_api",
+      "name": "Leviathan Api",
+      "rarity": "secret",
+      "element": "api",
+      "frame_count": 9,
+      "animation_fps": 12,
+      "icon": "secret/secret_04_api/icon.png",
+      "frames": [
+        "secret/secret_04_api/frame_01.png",
+        "secret/secret_04_api/frame_02.png",
+        "secret/secret_04_api/frame_03.png",
+        "secret/secret_04_api/frame_04.png",
+        "secret/secret_04_api/frame_05.png",
+        "secret/secret_04_api/frame_06.png",
+        "secret/secret_04_api/frame_07.png",
+        "secret/secret_04_api/frame_08.png",
+        "secret/secret_04_api/frame_09.png"
+      ]
+    },
+    {
+      "id": "secret_05_electric",
+      "name": "Naga Ubur-ubur Electric",
+      "rarity": "secret",
+      "element": "electric",
+      "frame_count": 9,
+      "animation_fps": 12,
+      "icon": "secret/secret_05_electric/icon.png",
+      "frames": [
+        "secret/secret_05_electric/frame_01.png",
+        "secret/secret_05_electric/frame_02.png",
+        "secret/secret_05_electric/frame_03.png",
+        "secret/secret_05_electric/frame_04.png",
+        "secret/secret_05_electric/frame_05.png",
+        "secret/secret_05_electric/frame_06.png",
+        "secret/secret_05_electric/frame_07.png",
+        "secret/secret_05_electric/frame_08.png",
+        "secret/secret_05_electric/frame_09.png"
+      ]
+    }
+  ]
+}
