@@ -63,11 +63,24 @@ Level-up thresholds and per-level EXP reset/overflow handling are not implemente
 - Species min/max weights and sale prices are not set; values remain null.
 - Rare binary PNG sprite sheets are not yet committed. The source ZIP has 25 PNG sprite sheets, each with 30 rotation frames arranged in an 8x4 grid. Extract the 48px studio full-color sheets named `{code}_nopalette.png` and place them as `assets/fish/rare/sprites/{code}.png`. Do not claim the sprite images are committed until those binaries are actually uploaded.
 
+## Special fish catalog and catch presentation
+
+The supplied special-creature pack contains 61 entries: 30 Epic (3 frames each), 17 Legendary (5 frames each), 9 Mythic (7 frames each), and 5 Secret (9 frames each). Names and stable IDs are recorded in `assets/fish/special/manifest.json`; animation rates are 6, 8, 10, and 12 FPS respectively. Secret entries have elemental identities: Air, Wind, Earth, Fire, and Electric.
+
+Rarity presentation is defined in `assets/fish/special/effects.json`:
+- Epic: violet glow, small sparkles and bubbles, soft ring burst.
+- Legendary: red embers, crimson flash, expanding energy ring and brief lightning arcs.
+- Mythic: golden dust/stars, radiant beams, double ring and a stronger light pulse.
+- Secret: a distinct full-screen elemental reveal. Water uses a blue splash/vortex; Wind uses wind ribbons and mist; Earth uses rocks, leaves and a ground shockwave; Fire uses flames and embers; Electric uses branching lightning and blue sparks.
+
+Special result visuals use one global FIFO queue. Catch ownership and rewards are stored immediately; visual sequencing never changes RNG or rewards. The five-second announcement cooldown applies after a special reveal. Offscreen players receive the result notification without character animation. Flashing and camera shake must remain brief and limited.
+
+The manifest/effects configuration is committed. The PNG frame binaries from the ZIP still need to be copied into the matching `assets/fish/special/{epic,legendary,mythic,secret}/...` paths before the renderer can load them. This repository currently has no renderer or OBS presentation integration, so these effect definitions are specifications, not live in-game effects.
+
 ## Foreground/dock fishing
 Separate from background fishing. It may roll Common through Secret. Its complete rarity table is not finalized. Design milestone: Secret 0% at levels 1–4, rises from level 5 to 5% at level 10, then rises further with level.
 
 ## Deferred
-- Epic, Legendary, Mythic and Secret fish catalogs.
 - Foreground rarity table and level-up threshold curve.
 - Species-specific minimum weights, display rounding, sell prices and economy.
 - Queue/session policy, gift effects.
