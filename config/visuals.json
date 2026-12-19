@@ -1,0 +1,23 @@
+{
+  "scene": {
+    "style": "restrained_low_poly_harbor",
+    "palette": {
+      "water_deep": "#123B4A",
+      "water_mid": "#287887",
+      "wood": "#76543A",
+      "stone": "#A6A39A",
+      "warm_lantern": "#F2C078",
+      "ui_text": "#F1F3EF"
+    },
+    "lighting": { "key": "soft_warm_sun", "fill": "cool_sky", "lanterns": "warm_low_intensity", "fog": "subtle_distance_haze" },
+    "camera": { "default": "slow_dolly_orbit", "focus_transition_seconds": 0.8, "shake_max_seconds": 0.25, "shake_only_for": ["mythic", "secret"] }
+  },
+  "billboards": [
+    { "id": "highest_level", "title": "LEVEL TERTINGGI", "metric": "level" },
+    { "id": "biggest_fish", "title": "IKAN TERBESAR", "metric": "weight" },
+    { "id": "highest_rarity", "title": "RARITY TERTINGGI", "metric": "rarity_then_weight" },
+    { "id": "most_gifts", "title": "PALING ROYAL", "metric": "gift_units" }
+  ],
+  "motion": { "idle_bob_amplitude": 0.025, "idle_bob_period_seconds": 3.5, "camera_easing": "smoothstep", "particles_max_active": 180 },
+  "accessibility": { "avoid_strobe": true, "limit_fullscreen_flash": true, "keep_billboard_text_high_contrast": true }
+}

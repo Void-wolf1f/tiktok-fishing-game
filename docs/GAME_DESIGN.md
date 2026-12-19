@@ -85,3 +85,19 @@ Separate from background fishing. It may roll Common through Secret. Its complet
 - Species-specific minimum weights, display rounding, sell prices and economy.
 - Queue/session policy, gift effects.
 - Renderer, camera, animations, sound, OBS integration, leaderboard.
+
+
+## Harbor scene and live billboards
+
+The Rust leaderboard core is in `src/leaderboard.rs`. All four boards are calculated from one player-state snapshot, so the displayed winners cannot drift because each board was updated from a different event stream. Weight is stored as integer milligrams; the connector/game state must normalize incoming units before updating it.
+
+Board rules:
+- Highest level: greatest level.
+- Biggest fish: greatest recorded weight.
+- Highest rarity: rarity rank first (Common through Secret), then fish weight.
+- Most generous: greatest total gift units. This is deliberately not a money-spent ranking. Gift combo events must be normalized to actual gift units by the connector.
+- Ties use earlier achievement time where the relevant record exists, then stable player ID. Level/gift ties use stable player ID.
+
+The visual direction is configured in `config/visuals.json`: muted harbor colors, warm practical lights against cool water, restrained haze, slow camera movement, short rarity-only shake, capped particles, and no strobe. This file is a renderer-facing configuration, not a claim that a renderer is already running.
+
+The current connector remains Node.js. The Rust game library now owns leaderboard aggregation, but the connector has not yet been migrated and there is no Bevy renderer or OBS scene in this commit. Asset ZIP contents are not copied wholesale: Fishing Bay assets are licensed for incorporation into a game but not standalone redistribution; Kenney and KayKit are CC0. Binary GLB/texture imports and sprite frame extraction remain a separate asset-integration step and are not represented as completed here.
