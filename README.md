@@ -29,7 +29,7 @@ The Rust control server is started with:
 
     cargo run --bin control-server
 
-Open `http://127.0.0.1:8787`. It binds to localhost only. The panel exposes session/slot status and configuration for gift, like milestone, follow, share and manual buff triggers. TikTok connector events are not yet wired to this endpoint; an adapter is still required. The control state is currently in-memory and resets when the server restarts.
+Open `http://127.0.0.1:8787`. It binds to localhost only. The panel exposes session/slot status and configuration for gift, like milestone, follow, share and manual buff triggers. TikTok connector events are not yet wired to this endpoint; an adapter is still required. The control state is currently in-memory and resets when the server restarts. The server advances session clocks on a 100 ms tick.
 
 Default session: 100 seconds per player. Base cast interval: 5 seconds. Speed buffs are multiplicative and capped at 100× (50 ms per cast at 100×). Up to 16 sessions run concurrently.
 

@@ -1,5 +1,6 @@
 use axum::{extract::State, http::StatusCode, response::{Html, IntoResponse}, routing::{get, post}, Json, Router};
 use std::sync::{Arc, Mutex};
+use std::time::Duration;
 use tiktok_fishing_game::control::{ControlSettings, ControlState, LiveEvent};
 
 type Shared = Arc<Mutex<ControlState>>;
@@ -16,6 +17,14 @@ async fn event(State(s): State<Shared>, Json(v): Json<LiveEvent>) -> impl IntoRe
 #[tokio::main]
 async fn main() {
     let state = Arc::new(Mutex::new(ControlState::default()));
+    let clock = Arc::clone(&state);
+    tokio::spawn(async move {
+        let mut ticker = tokio::time::interval(Duration::from_millis(100));
+        loop {
+            ticker.tick().await;
+            if let Ok(mut state) = clock.lock() { state.advance_time(100); }
+        }
+    });
     let app = Router::new().route("/", get(index)).route("/api/state", get(state)).route("/api/settings", post(settings)).route("/api/event", post(event)).with_state(state);
     let listener = tokio::net::TcpListener::bind("127.0.0.1:8787").await.expect("bind control server");
     println!("Fishing Control: http://127.0.0.1:8787");

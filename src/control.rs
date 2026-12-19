@@ -181,7 +181,7 @@ mod tests {
         s.advance_time(100_000);
         assert_eq!(s.sessions.len(),0);
     }
-    #[test] fn speed_is_capped_at_one_hundred() {
+    #[test] fn base_session_completes_twenty_cast_intervals_in_one_hundred_seconds() {\n        let mut p=PlayerSession::new("p".into(),"P".into(),100_000);\n        p.advance(100_000,5_000);\n        assert_eq!(p.casts_completed,20);\n        assert_eq!(p.remaining_ms,0);\n    }\n    #[test] fn speed_is_capped_at_one_hundred() {
         let mut p=PlayerSession::new("p".into(),"P".into(),100_000);
         p.grant("test".into(),BuffSpec{speed_multiplier:999.0,..BuffSpec::default()});
         assert_eq!(p.speed_multiplier(),100.0);
