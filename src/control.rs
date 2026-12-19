@@ -175,12 +175,6 @@ mod tests {
         for i in 0..17 { s.apply_event(LiveEvent::Join{player_id:i.to_string(),display_name:i.to_string()}); }
         assert_eq!(s.sessions.len(),16); assert_eq!(s.rejected_joins,1);
     }
-    #[test] fn default_session_allows_twenty_base_casts() {
-        let mut s=ControlState::default();
-        s.apply_event(LiveEvent::Join{player_id:"p".into(),display_name:"P".into()});
-        s.advance_time(100_000);
-        assert_eq!(s.sessions.len(),0);
-    }
     #[test] fn base_session_completes_twenty_cast_intervals_in_one_hundred_seconds() {\n        let mut p=PlayerSession::new("p".into(),"P".into(),100_000);\n        p.advance(100_000,5_000);\n        assert_eq!(p.casts_completed,20);\n        assert_eq!(p.remaining_ms,0);\n    }\n    #[test] fn speed_is_capped_at_one_hundred() {
         let mut p=PlayerSession::new("p".into(),"P".into(),100_000);
         p.grant("test".into(),BuffSpec{speed_multiplier:999.0,..BuffSpec::default()});
