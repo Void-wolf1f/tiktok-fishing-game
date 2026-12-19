@@ -23,6 +23,16 @@ The connector uses the unofficial tiktok-live-connector Node.js package. It conn
 
 Only exact, case-insensitive chat commands /mancing and /fishing are accepted. Leading/trailing whitespace is ignored. Other text is ignored. Comments and gifts are emitted as JSON Lines to stdout; the game process applies game rules. Connector does not implement queue, fishing rolls, or gift rewards.
 
+## Local control panel
+
+The Rust control server is started with:
+
+    cargo run --bin control-server
+
+Open `http://127.0.0.1:8787`. It binds to localhost only. The panel exposes session/slot status and configuration for gift, like milestone, follow, share and manual buff triggers. TikTok connector events are not yet wired to this endpoint; an adapter is still required. The control state is currently in-memory and resets when the server restarts.
+
+Default session: 100 seconds per player. Base cast interval: 5 seconds. Speed buffs are multiplicative and capped at 100× (50 ms per cast at 100×). Up to 16 sessions run concurrently.
+
 ## Rust modules
 
 - `src/background_loot.rs`: level-scaled background fishing odds.
