@@ -1,0 +1,9 @@
+{
+  "name": "tiktok-fishing-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "live": "node connector/src/main.js", "test:connector": "node --test connector/test/*.test.js" },
+  "dependencies": { "tiktok-live-connector": "^2.6.0" }
+}
