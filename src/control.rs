@@ -12,7 +12,6 @@ impl Default for BuffSpec { fn default()->Self{Self{speed_multiplier:1.0,fish_ch
 impl BuffSpec { fn sanitized(mut self)->Self{self.speed_multiplier=clamp(self.speed_multiplier,1.0,MAX_SPEED);self.fish_chance_multiplier=clamp(self.fish_chance_multiplier,0.0,100.0);self.weight_chance_multiplier=clamp(self.weight_chance_multiplier,0.0,100.0);self.duration_ms=self.duration_ms.clamp(1,86_400_000);self} }
 fn clamp(v:f64,min:f64,max:f64)->f64{if v.is_finite(){v.clamp(min,max)}else{min}}
 #[derive(Debug,Clone,Serialize,Deserialize)]
-#[derive(Debug,Clone,Serialize,Deserialize)]
 pub struct GiftRule{pub id:String,#[serde(default)]pub name:String,#[serde(default)]pub diamond_count:u64,#[serde(default)]pub image_url:String,#[serde(default="yes")]pub enabled:bool,#[serde(default="individual")]pub scope:String,#[serde(default)]pub buff:BuffSpec}
 fn yes()->bool{true} fn individual()->String{"individual".into()}
 #[derive(Debug,Clone,Serialize,Deserialize)]

@@ -4,7 +4,7 @@ import { parseChatCommand } from "./command-parser.js";
 const config=JSON.parse(await readFile(new URL("../../config/game.json",import.meta.url),"utf8"));
 const username=String(config.tiktok?.username??"").replace(/^@/,"").trim();
 if(!username)throw new Error("Missing config.tiktok.username in config/game.json");
-const connection=new TikTokLiveConnection(username,{enableExtendedGiftInfo:true});
+const connection=new TikTokLiveConnection(username);
 const controlUrl=(process.env.FISHING_CONTROL_URL??"http://127.0.0.1:8787").replace(/\/$/,"");
 let roomLikes=0;
 function emit(type,payload={}){process.stdout.write(JSON.stringify({type,receivedAt:new Date().toISOString(),...payload})+"\n");}
@@ -18,6 +18,6 @@ if(WebcastEvent.LIKE)connection.on(WebcastEvent.LIKE,event=>{const p=playerFrom(
 if(WebcastEvent.FOLLOW)connection.on(WebcastEvent.FOLLOW,event=>{const p=playerFrom(event);emit("follow_event",{player:p});void sendGameEvent({type:"follow",player_id:"*"});});
 if(WebcastEvent.SHARE)connection.on(WebcastEvent.SHARE,event=>{const p=playerFrom(event);emit("share_event",{player:p});void sendGameEvent({type:"share",player_id:"*"});});
 emit("connector_starting",{username,controlUrl});
-try{const state=await connection.connect();emit("connector_connected",{username,roomId:state.roomId});try{const gifts=await connection.fetchAvailableGifts();const catalog=(Array.isArray(gifts)?gifts:[]).map(g=>({id:String(g.id??g.gift_id??""),name:String(g.name??g.giftName??""),diamond_count:Number(g.diamond_count??g.diamondCount??0)||0,image_url:String(g.image?.url_list?.[0]??g.image?.url?.[0]??g.icon?.url_list?.[0]??"")})).filter(g=>g.id);const response=await fetch(controlUrl+"/api/gifts/catalog",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(catalog)});if(!response.ok)throw new Error("catalog HTTP "+response.status);emit("gift_catalog_loaded",{count:catalog.length});}catch(e){emit("gift_catalog_failed",{error:e instanceof Error?e.message:String(e)});}}catch(e){emit("connector_failed",{username,error:e instanceof Error?e.message:String(e)});process.exitCode=1;}
+try{const state=await connection.connect();emit("connector_connected",{username,roomId:state.roomId});}catch(e){emit("connector_failed",{username,error:e instanceof Error?e.message:String(e)});process.exitCode=1;}
 async function shutdown(signal){emit("connector_stopping",{signal});try{await connection.disconnect();}finally{process.exit(0);}}
 process.once("SIGINT",()=>void shutdown("SIGINT"));process.once("SIGTERM",()=>void shutdown("SIGTERM"));
