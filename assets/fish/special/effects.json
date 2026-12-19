@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "scope": "visual_only_no_rng_or_reward_changes",
+  "presentation": {
+    "special_result_queue": "global_fifo",
+    "announce_cooldown_seconds": 5,
+    "offscreen_player": "notification_only_no_character_animation",
+    "store_catch_before_visual_sequence": true
+  },
+  "rarity_effects": {
+    "epic": {
+      "color": "#B66CFF",
+      "animation_fps": 6,
+      "reveal_seconds": 2,
+      "particles": [
+        "violet_sparkles",
+        "small_bubbles"
+      ],
+      "impact": [
+        "soft_glow_pulse",
+        "small_ring_burst"
+      ],
+      "camera": {
+        "shake": 0,
+        "zoom": "subtle"
+      }
+    },
+    "legendary": {
+      "color": "#FF4545",
+      "animation_fps": 8,
+      "reveal_seconds": 2.8,
+      "particles": [
+        "red_embers",
+        "glowing_sparks"
+      ],
+      "impact": [
+        "crimson_flash",
+        "expanding_energy_ring",
+        "short_lightning_arcs"
+      ],
+      "camera": {
+        "shake": "low",
+        "zoom": "medium"
+      }
+    },
+    "mythic": {
+      "color": "#FFC928",
+      "animation_fps": 10,
+      "reveal_seconds": 3.6,
+      "particles": [
+        "golden_stars",
+        "gold_dust",
+        "radiant_sparks"
+      ],
+      "impact": [
+        "golden_light_beams",
+        "double_energy_ring",
+        "screen_light_pulse"
+      ],
+      "camera": {
+        "shake": "medium",
+        "zoom": "strong"
+      }
+    },
+    "secret": {
+      "animation_fps": 12,
+      "reveal_seconds": 5,
+      "particles": [
+        "element_specific"
+      ],
+      "impact": [
+        "full_screen_elemental_reveal",
+        "large_energy_ring",
+        "strong_screen_flash"
+      ],
+      "camera": {
+        "shake": "high_but_brief",
+        "zoom": "dramatic"
+      },
+      "elements": {
+        "air": {
+          "color": "#8DEBFF",
+          "particles": [
+            "wind_ribbons",
+            "mist",
+            "feathers"
+          ],
+          "impact": [
+            "spiral_wind_vortex",
+            "air_pressure_ring"
+          ]
+        },
+        "angin": {
+          "color": "#D8F5FF",
+          "particles": [
+            "wind_ribbons",
+            "white_feathers",
+            "mist"
+          ],
+          "impact": [
+            "spiral_wind_vortex",
+            "air_pressure_ring"
+          ]
+        },
+        "tanah": {
+          "color": "#A8C66C",
+          "particles": [
+            "floating_rocks",
+            "leaves",
+            "earth_dust"
+          ],
+          "impact": [
+            "ground_crack_reveal",
+            "rock_shockwave"
+          ]
+        },
+        "api": {
+          "color": "#FF5A1F",
+          "particles": [
+            "flames",
+            "embers",
+            "ash"
+          ],
+          "impact": [
+            "fire_burst",
+            "heat_distortion",
+            "flame_ring"
+          ]
+        },
+        "electric": {
+          "color": "#5DEBFF",
+          "particles": [
+            "electric_arcs",
+            "blue_sparks",
+            "glowing_ions"
+          ],
+          "impact": [
+            "branching_lightning_strike",
+            "electric_pulse_ring"
+          ]
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "limit_flashing": true,
+    "avoid_continuous_full_screen_shake": true,
+    "keep_fish_silhouette_visible": true
+  }
+}
